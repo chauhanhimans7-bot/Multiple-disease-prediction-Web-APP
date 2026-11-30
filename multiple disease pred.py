@@ -14,9 +14,22 @@ import warnings
 warnings.filterwarnings("ignore", category=UserWarning)
 
 # Load the saved models (now they are in the same folder as the app)
-diabetes_model = pickle.load(open('diabetes_model.sav', 'rb'))
-heart_disease_model = pickle.load(open('heart_disease.sav', 'rb'))
-parkinsons_model = pickle.load(open('parkinsons_model.sav', 'rb'))
+import pickle
+from pathlib import Path
+
+# Get the directory where this Python file is located
+BASE_DIR = Path(__file__).resolve().parent
+
+# Define the saved_models folder
+MODEL_DIR = BASE_DIR / "saved_models"
+
+# Load the trained models
+diabetes_model = pickle.load(open(MODEL_DIR / "diabetes_model.sav", "rb"))
+
+heart_disease_model = pickle.load(open(MODEL_DIR / "heart_disease_model.sav", "rb"))
+
+parkinsons_model = pickle.load(open(MODEL_DIR / "parkinsons_model.sav", "rb"))
+
 st.markdown("""
     <style>
     /* 1. Style the button itself */
